@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guest Speaker Arcade</title>
+<meta name="description" content="Mini-games to review each guest speaker session of the ESSEC Digital Platforms course.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <header class="wrap header">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <div class="logo-sq" style="background:var(--violet)"></div>
+        <div class="logo-dot" style="background:var(--coral)"></div>
+        <div class="logo-dot" style="background:var(--teal)"></div>
+        <div class="logo-sq" style="background:var(--ink)"></div>
+      </div>
+      <div>
+        <div class="eyebrow">ESSEC · Digital Platforms</div>
+        <h1 class="title">Guest Speaker Arcade</h1>
+      </div>
+    </div>
+    <div class="counter" id="counter" aria-live="polite"></div>
+  </header>
+
+  <nav class="wrap nav" aria-label="Sessions">
+    <div class="tabs" id="tabs"></div>
+  </nav>
+
+  <main class="wrap main" id="main"></main>
+
+  <footer class="wrap footer">
+    <span>Progress is saved in this browser.</span>
+    <button type="button" class="link-btn" data-act="reset">Reset progress</button>
+  </footer>
+</div>
+<script src="sessions.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
