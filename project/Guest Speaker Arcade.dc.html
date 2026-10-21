@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:oklch(0.98 0.008 85);color:oklch(0.23 0.03 275);font-family:Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+button{font-family:inherit;color:inherit}
+a{color:oklch(0.45 0.15 290)}a:hover{color:oklch(0.35 0.15 290)}
+</style>
+<script src="sessions.js"></script>
+</helmet>
+<div style="min-height:100vh;display:flex;flex-direction:column">
+  <header style="width:100%;max-width:1120px;margin:0 auto;padding:24px 20px 12px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between">
+    <div style="display:flex;gap:14px;align-items:center">
+      <div style="width:48px;height:48px;display:grid;grid-template-columns:1fr 1fr;gap:4px;flex-shrink:0">
+        <div style="background:oklch(0.72 0.15 290);border-radius:6px"></div>
+        <div style="background:oklch(0.72 0.15 30);border-radius:50%"></div>
+        <div style="background:oklch(0.72 0.15 185);border-radius:50%"></div>
+        <div style="background:oklch(0.23 0.03 275);border-radius:6px"></div>
+      </div>
+      <div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:oklch(0.48 0.02 275)">ESSEC · Digital Platforms</div>
+        <h1 style="margin:2px 0 0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(26px,5vw,36px);line-height:1;letter-spacing:-.02em">Guest Speaker Arcade</h1>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:14px;background:#fff;border:2px solid oklch(0.23 0.03 275);border-radius:999px;padding:8px 18px 8px 16px;box-shadow:3px 3px 0 oklch(0.23 0.03 275)">
+      <div style="display:flex;flex-direction:column;gap:5px">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:oklch(0.48 0.02 275)">Games cleared</div>
+        <div style="display:flex;gap:3px">
+          <sc-for list="{{ segs }}" as="s" hint-placeholder-count="3">
+            <div style="width:14px;height:6px;border-radius:3px;background:{{ s.bg }}"></div>
+          </sc-for>
+        </div>
+      </div>
+      <div style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:28px;line-height:1;font-variant-numeric:tabular-nums">{{ clearedCount }}<span style="color:oklch(0.6 0.02 275)">/{{ totalGames }}</span></div>
+    </div>
+  </header>
+
+  <nav style="width:100%;max-width:1120px;margin:0 auto;padding:12px 20px 4px">
+    <div style="display:flex;gap:8px;overflow-x:auto;padding:2px 4px 8px 2px">
+      <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="6">
+        <button onClick="{{ t.onClick }}" style="flex:0 0 auto;min-width:136px;text-align:left;padding:10px 14px;border-radius:14px;border:2px {{ t.borderStyle }} {{ t.border }};background:{{ t.bg }};color:{{ t.color }};cursor:pointer;display:flex;flex-direction:column;gap:2px;transition:transform .15s" style-hover="transform:translateY(-2px)">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;opacity:.75">{{ t.label }}</span>
+          <span style="font-weight:700;font-size:15px">{{ t.sub }}</span>
+          <span style="font-size:12px;opacity:.7">{{ t.meta }}</span>
+        </button>
+      </sc-for>
+    </div>
+  </nav>
+
+  <main style="width:100%;max-width:1120px;margin:0 auto;padding:16px 20px 40px;flex:1">
+    <sc-if value="{{ isLive }}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex;flex-direction:column;gap:20px">
+        <div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:oklch(0.48 0.02 275)">Session {{ cur.id }} · {{ cur.date }} · with {{ cur.speaker }}</div>
+          <h2 style="margin:6px 0 0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(36px,8vw,60px);line-height:.95;letter-spacing:-.03em">{{ cur.title }}</h2>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+          <div style="flex:3 1 420px;min-width:0;display:flex;flex-direction:column;gap:16px">
+            <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">
+              <sc-for list="{{ games }}" as="g" hint-placeholder-count="3">
+                <button onClick="{{ g.onClick }}" style="text-align:left;padding:12px;border-radius:16px;border:2px solid {{ g.border }};background:{{ g.bg }};box-shadow:{{ g.shadow }};cursor:pointer;display:flex;flex-direction:column;gap:8px;transition:transform .15s" style-hover="transform:translateY(-2px)">
+                  <div style="display:flex;justify-content:space-between;align-items:center">
+                    <span style="width:28px;height:28px;border-radius:8px;background:{{ g.chip }};display:grid;place-items:center;font-family:'JetBrains Mono',monospace;font-size:12px">{{ g.num }}</span>
+                    <sc-if value="{{ g.cleared }}" hint-placeholder-val="{{ false }}">
+                      <span style="font-size:11px;font-weight:700;background:oklch(0.72 0.15 155);border-radius:999px;padding:3px 8px">✓</span>
+                    </sc-if>
+                  </div>
+                  <span style="font-weight:700;font-size:15px;line-height:1.15">{{ g.name }}</span>
+                  <span style="font-size:12px;color:oklch(0.45 0.02 275)">{{ g.status }}</span>
+                </button>
+              </sc-for>
+            </div>
+
+            <div style="background:#fff;border:2px solid oklch(0.23 0.03 275);border-radius:22px;box-shadow:6px 6px 0 oklch(0.23 0.03 275);padding:clamp(18px,4vw,32px);min-height:380px">
+
+              <sc-if value="{{ showQuiz }}" hint-placeholder-val="{{ true }}">
+                <div style="display:flex;flex-direction:column;gap:18px">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+                    <span style="font-family:'JetBrains Mono',monospace;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:oklch(0.48 0.02 275)">{{ quizProgress }}</span>
+                    <span style="font-size:13px;font-weight:600">Score {{ quizScore }}</span>
+                  </div>
+                  <div style="height:8px;border-radius:4px;background:oklch(0.93 0.01 85);overflow:hidden"><div style="height:100%;width:{{ quizBar }};background:oklch(0.72 0.15 290);transition:width .3s"></div></div>
+                  <h3 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(22px,4vw,28px);line-height:1.15;text-wrap:pretty">{{ quizQ }}</h3>
+                  <div style="display:flex;flex-direction:column;gap:10px">
+                    <sc-for list="{{ quizOptions }}" as="o" hint-placeholder-count="4">
+                      <button onClick="{{ o.onClick }}" style="display:flex;align-items:center;gap:12px;text-align:left;padding:12px 14px;min-height:52px;border-radius:14px;border:2px solid {{ o.border }};background:{{ o.bg }};opacity:{{ o.opacity }};cursor:{{ o.cursor }};font-size:16px;font-weight:500;transition:all .15s">
+                        <span style="flex-shrink:0;width:30px;height:30px;border-radius:9px;background:{{ o.letterBg }};display:grid;place-items:center;font-family:'JetBrains Mono',monospace;font-size:13px">{{ o.letter }}</span>
+                        <span>{{ o.text }}</span>
+                      </button>
+                    </sc-for>
+                  </div>
+                  <sc-if value="{{ quizAnswered }}" hint-placeholder-val="{{ false }}">
+                    <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:14px 16px;border-radius:14px;background:{{ fb.bg }};border:2px solid {{ fb.border }}">
+                      <div style="flex:1 1 260px">
+                        <div style="font-weight:800;font-size:17px;font-family:'Bricolage Grotesque',sans-serif">{{ fb.title }}</div>
+                        <div style="font-size:15px;line-height:1.45;margin-top:2px">{{ quizWhy }}</div>
+                      </div>
+                      <button onClick="{{ nextQuiz }}" style="padding:12px 20px;min-height:46px;border-radius:12px;border:none;background:oklch(0.23 0.03 275);color:#fff;font-weight:700;font-size:15px;cursor:pointer">{{ quizNextLabel }}</button>
+                    </div>
+                  </sc-if>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ showMatch }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-direction:column;gap:18px">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+                    <span style="font-family:'JetBrains Mono',monospace;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:oklch(0.48 0.02 275)">{{ matchCount }}</span>
+                    <span style="font-size:13px;font-weight:600">Mistakes {{ matchMistakes }}</span>
+                  </div>
+                  <h3 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(22px,4vw,28px);line-height:1.15">Pick a term, then tap its meaning.</h3>
+                  <div style="display:flex;flex-wrap:wrap;gap:8px">
+                    <sc-for list="{{ matchTerms }}" as="t" hint-placeholder-count="6">
+                      <button onClick="{{ t.onClick }}" style="padding:10px 16px;min-height:44px;border-radius:999px;border:2px solid {{ t.border }};background:{{ t.bg }};opacity:{{ t.opacity }};text-decoration:{{ t.deco }};font-weight:700;font-size:15px;cursor:pointer;transition:all .15s">{{ t.label }}</button>
+                    </sc-for>
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:8px">
+                    <sc-for list="{{ matchDefs }}" as="d" hint-placeholder-count="6">
+                      <button onClick="{{ d.onClick }}" style="display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;padding:12px 14px;min-height:52px;border-radius:14px;border:2px solid {{ d.border }};background:{{ d.bg }};font-size:15px;line-height:1.35;cursor:pointer;transition:all .15s">
+                        <span>{{ d.text }}</span>
+                        <sc-if value="{{ d.hasTag }}" hint-placeholder-val="{{ false }}">
+                          <span style="flex-shrink:0;font-family:'JetBrains Mono',monospace;font-size:12px;background:oklch(0.72 0.15 155);border-radius:999px;padding:4px 10px">{{ d.tag }}</span>
+                        </sc-if>
+                      </button>
+                    </sc-for>
+                  </div>
+                  <div style="min-height:24px;font-size:15px;font-weight:600;color:{{ matchMsgColor }}">{{ matchMsg }}</div>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ showTf }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-direction:column;gap:18px">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+                    <span style="font-family:'JetBrains Mono',monospace;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:oklch(0.48 0.02 275)">{{ tfProgress }}</span>
+                    <span style="font-size:13px;font-weight:600">Score {{ tfScore }}</span>
+                  </div>
+                  <div style="height:8px;border-radius:4px;background:oklch(0.93 0.01 85);overflow:hidden"><div style="height:100%;width:{{ tfBar }};background:oklch(0.72 0.15 185);transition:width .3s"></div></div>
+                  <div style="padding:clamp(20px,5vw,36px) 20px;border-radius:18px;background:oklch(0.95 0.035 185);text-align:center">
+                    <h3 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(22px,4.5vw,32px);line-height:1.15;text-wrap:balance">“{{ tfStatement }}”</h3>
+                  </div>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+                    <sc-for list="{{ tfButtons }}" as="b" hint-placeholder-count="2">
+                      <button onClick="{{ b.onClick }}" style="padding:16px;min-height:60px;border-radius:14px;border:2px solid {{ b.border }};background:{{ b.bg }};opacity:{{ b.opacity }};cursor:{{ b.cursor }};font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:22px;transition:all .15s">{{ b.label }}</button>
+                    </sc-for>
+                  </div>
+                  <sc-if value="{{ tfAnswered }}" hint-placeholder-val="{{ false }}">
+                    <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:14px 16px;border-radius:14px;background:{{ tfFb.bg }};border:2px solid {{ tfFb.border }}">
+                      <div style="flex:1 1 260px">
+                        <div style="font-weight:800;font-size:17px;font-family:'Bricolage Grotesque',sans-serif">{{ tfFb.title }}</div>
+                        <div style="font-size:15px;line-height:1.45;margin-top:2px">{{ tfWhy }}</div>
+                      </div>
+                      <button onClick="{{ nextTf }}" style="padding:12px 20px;min-height:46px;border-radius:12px;border:none;background:oklch(0.23 0.03 275);color:#fff;font-weight:700;font-size:15px;cursor:pointer">{{ tfNextLabel }}</button>
+                    </div>
+                  </sc-if>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ showResults }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding:24px 0">
+                  <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;background:oklch(0.72 0.15 155);border:2px solid oklch(0.23 0.03 275);border-radius:999px;padding:6px 14px;transform:rotate(-3deg)">Game cleared</span>
+                  <div style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(64px,14vw,96px);line-height:1;letter-spacing:-.04em">{{ result.score }}<span style="color:oklch(0.6 0.02 275)">/{{ result.total }}</span></div>
+                  <div style="font-size:14px;color:oklch(0.45 0.02 275)">{{ result.label }}</div>
+                  <p style="margin:0;font-size:18px;font-weight:600;max-width:400px;text-wrap:pretty">{{ result.msg }}</p>
+                  <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:8px">
+                    <button onClick="{{ replay }}" style="padding:12px 20px;min-height:46px;border-radius:12px;border:2px solid oklch(0.23 0.03 275);background:#fff;font-weight:700;font-size:15px;cursor:pointer">Play again</button>
+                    <button onClick="{{ goNext }}" style="padding:12px 20px;min-height:46px;border-radius:12px;border:2px solid oklch(0.23 0.03 275);background:oklch(0.23 0.03 275);color:#fff;font-weight:700;font-size:15px;cursor:pointer">{{ nextLabel }}</button>
+                  </div>
+                </div>
+              </sc-if>
+            </div>
+          </div>
+
+          <aside style="flex:1 1 280px;max-width:100%;background:oklch(0.95 0.03 90);border-radius:20px;padding:20px 22px">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:oklch(0.45 0.03 85)">Cheat sheet</div>
+            <h3 style="margin:4px 0 12px;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:22px">Key ideas from the session</h3>
+            <ol style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px">
+              <sc-for list="{{ recap }}" as="r" hint-placeholder-count="6">
+                <li style="display:flex;gap:10px;font-size:14px;line-height:1.45">
+                  <span style="flex-shrink:0;width:22px;height:22px;border-radius:6px;background:#fff;display:grid;place-items:center;font-family:'JetBrains Mono',monospace;font-size:11px">{{ r.n }}</span>
+                  <span>{{ r.text }}</span>
+                </li>
+              </sc-for>
+            </ol>
+          </aside>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ showSoon }}" hint-placeholder-val="{{ false }}">
+      <div style="border:2px dashed oklch(0.8 0.015 85);border-radius:22px;padding:clamp(32px,8vw,72px) 24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px">
+        <div style="display:flex;gap:6px">
+          <div style="width:14px;height:14px;border-radius:4px;background:oklch(0.72 0.15 290)"></div>
+          <div style="width:14px;height:14px;border-radius:50%;background:oklch(0.72 0.15 30)"></div>
+          <div style="width:14px;height:14px;border-radius:50%;background:oklch(0.72 0.15 185)"></div>
+        </div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:oklch(0.48 0.02 275)">Session {{ cur.id }}</div>
+        <h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(32px,7vw,52px);line-height:1;letter-spacing:-.03em">Coming soon</h2>
+        <p style="margin:0;font-size:16px;max-width:380px;color:oklch(0.4 0.02 275);text-wrap:pretty">The games for this session unlock after the talk. Meanwhile, keep your streak going on a live session.</p>
+        <button onClick="{{ goLatest }}" style="margin-top:8px;padding:12px 20px;min-height:46px;border-radius:12px;border:none;background:oklch(0.23 0.03 275);color:#fff;font-weight:700;font-size:15px;cursor:pointer">Go to latest session</button>
+      </div>
+    </sc-if>
+  </main>
+
+  <footer style="width:100%;max-width:1120px;margin:0 auto;padding:20px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;font-size:13px;color:oklch(0.48 0.02 275);border-top:1px solid oklch(0.9 0.01 85)">
+    <span>Progress is saved in this browser.</span>
+    <button onClick="{{ resetAll }}" style="background:none;border:none;padding:8px 0;font-size:13px;color:oklch(0.48 0.02 275);text-decoration:underline;cursor:pointer">Reset progress</button>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const KEY = 'gsa-progress-v1';
+const INK = 'oklch(0.23 0.03 275)', LINE = 'oklch(0.88 0.012 85)', MUTED = 'oklch(0.48 0.02 275)';
+const OK = 'oklch(0.62 0.15 155)', OK_BG = 'oklch(0.94 0.06 155)', BAD = 'oklch(0.62 0.17 25)', BAD_BG = 'oklch(0.94 0.05 25)';
+const tint = h => `oklch(0.94 0.045 ${h})`, strong = h => `oklch(0.72 0.15 ${h})`;
+const GAMES = [
+  { key: 'quiz', name: 'Quick Quiz', unit: 'questions', hue: 290 },
+  { key: 'match', name: 'Match the Terms', unit: 'pairs', hue: 30 },
+  { key: 'tf', name: 'True or False', unit: 'statements', hue: 185 }
+];
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const fresh = () => ({ i: 0, picked: null, score: 0, done: false });
+const freshMatch = n => ({ sel: null, matched: {}, missed: {}, wrong: null, mistakes: 0, order: shuffle([...Array(n).keys()]), done: false, msg: '', msgOk: true });
+const verdict = r => r === 1 ? 'Perfect run. You nailed this session.' : r >= 0.7 ? "Solid. You've got the key ideas." : 'Worth another go. Skim the cheat sheet first.';
+
+class Component extends DCLogic {
+  state = { sessions: null, active: null, game: 'quiz', progress: {}, quiz: fresh(), tf: fresh(), match: freshMatch(0) };
+
+  componentDidMount() {
+    let p = {};
+    try { p = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+    this.setState({ progress: p });
+    const load = () => {
+      const s = window.ARCADE_SESSIONS;
+      if (!s) { this._t = setTimeout(load, 50); return; }
+      this.setState({ sessions: s }, () => this.openSession(this.latestId()));
+    };
+    load();
+  }
+  componentWillUnmount() { clearTimeout(this._t); clearTimeout(this._w); }
+
+  latestId() {
+    const s = this.state.sessions || [];
+    const live = s.filter(x => x.status === 'live');
+    return (live.length ? live[live.length - 1] : s[0] || {}).id;
+  }
+  cur() { return (this.state.sessions || []).find(s => s.id === this.state.active); }
+  data(g) { return this.cur()?.games?.[g] || []; }
+
+  openSession(id) {
+    const s = (this.state.sessions || []).find(x => x.id === id);
+    this.setState({ active: id, game: 'quiz', quiz: fresh(), tf: fresh(), match: freshMatch(s?.games?.match?.length || 0) });
+  }
+  openGame(g) {
+    const reset = g === 'match' ? { match: freshMatch(this.data('match').length) } : { [g]: fresh() };
+    this.setState({ game: g, ...reset });
+  }
+  clear(g, score, total) {
+    const k = `${this.state.active}-${g}`;
+    const prev = this.state.progress[k];
+    const progress = { ...this.state.progress, [k]: { cleared: true, score: Math.max(score, prev?.score || 0), total } };
+    try { localStorage.setItem(KEY, JSON.stringify(progress)); } catch (e) {}
+    this.setState({ progress });
+  }
+
+  pick(g, val) {
+    const s = this.state[g]; if (s.picked !== null) return;
+    const item = this.data(g)[s.i];
+    this.setState({ [g]: { ...s, picked: val, score: s.score + (val === item.answer ? 1 : 0) } });
+  }
+  next(g) {
+    const s = this.state[g], n = this.data(g).length;
+    if (s.i + 1 >= n) { this.setState({ [g]: { ...s, done: true } }); this.clear(g, s.score, n); }
+    else this.setState({ [g]: { ...s, i: s.i + 1, picked: null } });
+  }
+
+  pickTerm(i) {
+    const m = this.state.match; if (m.matched[i]) return;
+    this.setState({ match: { ...m, sel: m.sel === i ? null : i, msg: '' } });
+  }
+  pickDef(idx) {
+    const m = this.state.match, P = this.data('match');
+    if (m.matched[idx]) return;
+    if (m.sel === null) { this.setState({ match: { ...m, msg: 'Pick a term first.', msgOk: false } }); return; }
+    if (m.sel === idx) {
+      const matched = { ...m.matched, [idx]: true };
+      const done = Object.keys(matched).length === P.length;
+      this.setState({ match: { ...m, matched, sel: null, wrong: null, msg: `${P[idx].term}: ${P[idx].def}.`, msgOk: true, done } });
+      if (done) this.clear('match', P.length - Object.keys(m.missed).length, P.length);
+    } else {
+      clearTimeout(this._w);
+      this.setState({ match: { ...m, wrong: idx, mistakes: m.mistakes + 1, missed: { ...m.missed, [m.sel]: true }, msg: `That's not ${P[m.sel].term}. Try another one.`, msgOk: false } });
+      this._w = setTimeout(() => this.setState(s => ({ match: { ...s.match, wrong: null } })), 700);
+    }
+  }
+
+  resetAll() {
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    this.setState({ progress: {} }, () => this.openSession(this.state.active));
+  }
+
+  renderVals() {
+    const st = this.state, sessions = st.sessions || [], cur = this.cur() || {};
+    const isLive = cur.status === 'live';
+    const liveS = sessions.filter(s => s.status === 'live');
+    const cleared = (sid, g) => !!st.progress[`${sid}-${g}`]?.cleared;
+    const totalGames = liveS.length * GAMES.length;
+    const clearedCount = liveS.reduce((n, s) => n + GAMES.filter(g => cleared(s.id, g.key)).length, 0);
+
+    const tabs = sessions.map(s => {
+      const a = s.id === st.active, live = s.status === 'live';
+      const n = GAMES.filter(g => cleared(s.id, g.key)).length;
+      return {
+        label: `Session ${s.id}`, sub: live ? s.title : 'Coming soon',
+        meta: live ? (n === GAMES.length ? 'All cleared ✓' : `${n}/${GAMES.length} cleared`) : (s.date || 'Date TBA'),
+        onClick: () => this.openSession(s.id),
+        bg: a ? INK : live ? '#fff' : 'transparent', color: a ? '#fff' : live ? INK : MUTED,
+        border: a ? INK : live ? 'oklch(0.8 0.015 85)' : LINE, borderStyle: live ? 'solid' : 'dashed'
+      };
+    });
+
+    const games = GAMES.map((g, i) => {
+      const p = st.progress[`${st.active}-${g.key}`], a = st.game === g.key;
+      return {
+        num: `0${i + 1}`, name: g.name, cleared: !!p?.cleared,
+        status: p?.cleared ? `Best ${p.score}/${p.total}` : `${this.data(g.key).length} ${g.unit}`,
+        onClick: () => this.openGame(g.key),
+        bg: a ? tint(g.hue) : '#fff', border: a ? INK : LINE, shadow: a ? `4px 4px 0 ${INK}` : 'none', chip: strong(g.hue)
+      };
+    });
+
+    const fbFor = ok => ok ? { title: 'Correct!', bg: OK_BG, border: OK } : { title: 'Not quite.', bg: BAD_BG, border: BAD };
+
+    const Q = this.data('quiz'), qs = st.quiz, q = Q[qs.i] || { options: [] }, qAns = qs.picked !== null;
+    const quizOptions = q.options.map((o, i) => {
+      let bg = '#fff', border = LINE, letterBg = tint(290), opacity = 1;
+      if (qAns) {
+        if (i === q.answer) { bg = OK_BG; border = OK; letterBg = OK; }
+        else if (i === qs.picked) { bg = BAD_BG; border = BAD; letterBg = BAD; }
+        else opacity = 0.5;
+      }
+      return { text: o, letter: 'ABCDEF'[i], bg, border, letterBg, opacity, cursor: qAns ? 'default' : 'pointer', onClick: () => this.pick('quiz', i) };
+    });
+
+    const T = this.data('tf'), ts = st.tf, t = T[ts.i] || {}, tAns = ts.picked !== null;
+    const tfButtons = [true, false].map(v => {
+      let bg = '#fff', border = INK, opacity = 1;
+      if (tAns) {
+        if (v === t.answer) { bg = OK_BG; border = OK; }
+        else if (v === ts.picked) { bg = BAD_BG; border = BAD; }
+        else opacity = 0.5;
+      }
+      return { label: v ? 'True' : 'False', bg, border, opacity, cursor: tAns ? 'default' : 'pointer', onClick: () => this.pick('tf', v) };
+    });
+
+    const P = this.data('match'), ms = st.match, nMatched = Object.keys(ms.matched).length;
+    const matchTerms = P.map((p, i) => {
+      const done = !!ms.matched[i], sel = ms.sel === i;
+      return { label: p.term, onClick: () => this.pickTerm(i), bg: done ? OK_BG : sel ? strong(30) : '#fff', border: done ? OK : sel ? INK : LINE, opacity: done ? 0.55 : 1, deco: done ? 'line-through' : 'none' };
+    });
+    const matchDefs = ms.order.filter(i => P[i]).map(i => {
+      const done = !!ms.matched[i], wrong = ms.wrong === i;
+      return { text: P[i].def, hasTag: done, tag: P[i].term, onClick: () => this.pickDef(i), bg: done ? OK_BG : wrong ? BAD_BG : '#fff', border: done ? OK : wrong ? BAD : LINE };
+    });
+
+    const g = st.game;
+    const showResults = isLive && ((g === 'quiz' && qs.done) || (g === 'tf' && ts.done) || (g === 'match' && ms.done));
+    let result = { score: 0, total: 0, label: '', msg: '' };
+    if (g === 'quiz') result = { score: qs.score, total: Q.length, label: 'questions right' };
+    if (g === 'tf') result = { score: ts.score, total: T.length, label: 'statements right' };
+    if (g === 'match') result = { score: P.length - Object.keys(ms.missed).length, total: P.length, label: `matched first try · ${ms.mistakes} mistake${ms.mistakes === 1 ? '' : 's'}` };
+    result.msg = verdict(result.total ? result.score / result.total : 0);
+    const gi = GAMES.findIndex(x => x.key === g), nextG = GAMES[(gi + 1) % GAMES.length];
+
+    return {
+      segs: Array.from({ length: Math.max(totalGames, 1) }, (_, i) => ({ bg: i < clearedCount ? 'oklch(0.68 0.15 155)' : LINE })),
+      clearedCount, totalGames, tabs, cur, isLive, showSoon: !!cur.id && !isLive, games,
+      recap: (cur.recap || []).map((text, i) => ({ text, n: i + 1 })),
+      showQuiz: isLive && g === 'quiz' && !qs.done,
+      quizProgress: `Question ${Math.min(qs.i + 1, Q.length)} of ${Q.length}`, quizScore: qs.score,
+      quizBar: `${Q.length ? ((qs.i + (qAns ? 1 : 0)) / Q.length) * 100 : 0}%`,
+      quizQ: q.q, quizOptions, quizAnswered: qAns, fb: fbFor(qs.picked === q.answer), quizWhy: q.why,
+      quizNextLabel: qs.i + 1 >= Q.length ? 'See results' : 'Next question', nextQuiz: () => this.next('quiz'),
+      showTf: isLive && g === 'tf' && !ts.done,
+      tfProgress: `Statement ${Math.min(ts.i + 1, T.length)} of ${T.length}`, tfScore: ts.score,
+      tfBar: `${T.length ? ((ts.i + (tAns ? 1 : 0)) / T.length) * 100 : 0}%`,
+      tfStatement: t.statement, tfButtons, tfAnswered: tAns, tfFb: fbFor(ts.picked === t.answer), tfWhy: t.why,
+      tfNextLabel: ts.i + 1 >= T.length ? 'See results' : 'Next statement', nextTf: () => this.next('tf'),
+      showMatch: isLive && g === 'match' && !ms.done,
+      matchTerms, matchDefs, matchCount: `${nMatched} of ${P.length} matched`, matchMistakes: ms.mistakes,
+      matchMsg: ms.msg, matchMsgColor: ms.msgOk ? 'oklch(0.42 0.12 155)' : 'oklch(0.5 0.17 25)',
+      showResults, result, replay: () => this.openGame(g), goNext: () => this.openGame(nextG.key), nextLabel: `Next: ${nextG.name}`,
+      goLatest: () => this.openSession(this.latestId()), resetAll: () => this.resetAll()
+    };
+  }
+}
+</script>
+</body>
+</html>
