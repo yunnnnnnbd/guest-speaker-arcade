@@ -152,7 +152,78 @@ window.ARCADE_SESSIONS = [
       ]
     }
   },
-  { id: 3, status: "soon" },
+  {
+    id: 3,
+    status: "live",
+    title: "LinkedIn in the Era of LLMs: from SEO to GEO",
+    speaker: "Cindy Leong, LinkedIn",
+    date: "13 Nov 2026",
+    recap: [
+      "LinkedIn is the world's largest professional network: 1 billion+ members, including executives from every Fortune 500 company",
+      "Four revenue lines: Talent Solutions, Marketing Solutions, Sales Solutions and Premium Subscriptions",
+      "Cindy Leong is Head of Scaled Agency Development, APAC: she leads the team that supports independent agencies so they can drive value for clients on LinkedIn",
+      "SEO to GEO: SEO helps you rank in search results; GEO (generative engine optimisation) helps your brand get found and cited in answers written by LLMs such as ChatGPT, Gemini and Perplexity",
+      "LinkedIn targets people by professional identity: job title, industry, company size and professional interests, which suits B2B and career-driven campaigns",
+      "Campaign Manager estimates audience size as you build: location comes first, 300 members is the minimum to serve, 50,000+ is recommended",
+      "Ad formats: Sponsored Content, Thought Leader Ads, Lead Gen Forms (leads without leaving LinkedIn) and Message Ads; the Insight Tag tracks conversions and Accelerate uses AI to build and optimise campaigns"
+    ],
+    games: {
+      quiz: [
+        { q: "What was the theme of Cindy Leong's talk?",
+          options: ["From TV to TikTok", "From SEO to GEO", "From B2C to D2C", "From cookies to clean rooms"],
+          answer: 1,
+          why: "The talk was 'LinkedIn in the Era of LLMs: from SEO to GEO'." },
+        { q: "What does GEO aim for that classic SEO does not?",
+          options: ["Ranking higher in Google's blue links", "Getting your brand found and cited in AI-generated answers", "Lower cost per click", "More followers on a company page"],
+          answer: 1,
+          why: "SEO targets search-result rankings. GEO, generative engine optimisation, targets the answers written by LLMs like ChatGPT, Gemini and Perplexity." },
+        { q: "Which of these is NOT one of LinkedIn's revenue lines?",
+          options: ["Talent Solutions", "Marketing Solutions", "Sales Solutions", "Retail Media Solutions"],
+          answer: 3,
+          why: "LinkedIn earns from Talent Solutions, Marketing Solutions, Sales Solutions and Premium Subscriptions." },
+        { q: "What does Cindy Leong's Scaled Agency team focus on?",
+          options: ["Selling Premium subscriptions to students", "Empowering independent agencies in APAC", "Moderating LinkedIn content", "Building LinkedIn's AI models"],
+          answer: 1,
+          why: "As Head of Scaled Agency Development, APAC, she builds agencies' capabilities so they can drive value for their clients on LinkedIn." },
+        { q: "Which targeting makes LinkedIn especially strong for B2B campaigns?",
+          options: ["Music taste and hashtags", "Job title, industry, company size and professional interests", "Recent purchases on the platform", "Phone model and app usage"],
+          answer: 1,
+          why: "LinkedIn targets people by their professional identity, which is exactly what B2B and career-driven campaigns need." },
+        { q: "In Campaign Manager, what is the minimum audience size needed for an ad to serve?",
+          options: ["50", "300", "5,000", "1 million"],
+          answer: 1,
+          why: "300 members is the minimum to serve; 50,000+ is the recommended size." },
+        { q: "You want leads without sending people off LinkedIn. Which format do you use?",
+          options: ["Message Ads", "Thought Leader Ads", "Lead Gen Forms", "Sponsored Content"],
+          answer: 2,
+          why: "Lead Gen Forms capture contact details inside LinkedIn, pre-filled from the member's profile." }
+      ],
+      match: [
+        { term: "SEO", def: "Optimising content to rank in search engine results" },
+        { term: "GEO", def: "Optimising content to be found and cited in AI-generated answers" },
+        { term: "Thought Leader Ads", def: "Promote an employee's or executive's own post in the feed" },
+        { term: "Lead Gen Forms", def: "Capture leads without users leaving LinkedIn" },
+        { term: "Insight Tag", def: "LinkedIn's pixel for tracking leads and conversions" },
+        { term: "Accelerate", def: "LinkedIn's AI that builds and auto-optimises campaigns" }
+      ],
+      tf: [
+        { statement: "LinkedIn has more than 1 billion members worldwide.", answer: true,
+          why: "It is the world's largest professional network, with executives from every Fortune 500 company." },
+        { statement: "LinkedIn makes all its money from advertising.", answer: false,
+          why: "Revenue comes from four lines: Talent, Marketing and Sales Solutions, plus Premium Subscriptions." },
+        { statement: "GEO is about being visible in answers written by AI assistants, not only in search rankings.", answer: true,
+          why: "As people ask LLMs instead of searching, brands also need to be found and cited in AI-generated answers." },
+        { statement: "Cindy Leong's team mainly works with large holding-company agencies.", answer: false,
+          why: "Her Scaled Agency team in APAC focuses on empowering independent agencies." },
+        { statement: "In Campaign Manager, you set location first because it is required.", answer: true,
+          why: "Location is a required field, and the audience estimate updates as you add targeting." },
+        { statement: "An audience of 5,000 members is the recommended size on LinkedIn.", answer: false,
+          why: "5,000 can serve (the minimum is 300), but LinkedIn recommends 50,000+." },
+        { statement: "LinkedIn is a natural fit for B2B campaigns because it targets by job title, industry and company size.", answer: true,
+          why: "Professional targeting lets B2B brands reach decision-makers directly." }
+      ]
+    }
+  },
   { id: 4, status: "soon" },
   { id: 5, status: "soon" },
   { id: 6, status: "soon" }
