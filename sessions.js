@@ -261,124 +261,264 @@ The creative scores were humbling too. The pretty desert shot lost to a simple h
   {
     id: 3,
     status: "live",
-    title: "LinkedIn in the Era of LLMs: from SEO to GEO",
+    title: "Connect & Influence Through LinkedIn",
     speaker: "Cindy Leong, LinkedIn",
-    role: "Head of Scaled Agency Development, APAC",
+    role: "Head of Scaled Agency Growth, APAC · LinkedIn Marketing Solutions",
     date: "13 Nov 2026",
     recap: [
-      "LinkedIn is the world's largest professional network: 1 billion+ members, including executives from every Fortune 500 company",
-      "Four revenue lines: Talent Solutions, Marketing Solutions, Sales Solutions and Premium Subscriptions",
-      "Cindy Leong leads LinkedIn's Scaled Agency team in APAC, helping independent agencies build their skills and drive value for clients on LinkedIn",
-      "SEO to GEO: SEO helps you rank in search results; GEO (generative engine optimisation) helps your brand get found and cited in answers written by LLMs such as ChatGPT, Gemini and Perplexity",
-      "LinkedIn targets people by professional identity: job title, industry, company size and professional interests, which suits B2B and career-driven campaigns",
-      "Campaign Manager estimates audience size as you build: location comes first, 300 members is the minimum to serve, 50,000+ is recommended",
-      "Ad formats: Sponsored Content, Thought Leader Ads, Lead Gen Forms (leads without leaving LinkedIn) and Message Ads; the Insight Tag tracks conversions and Accelerate uses AI to build and optimise campaigns"
+      "LinkedIn has 1.3B+ members (427M+ in APAC, 5.5M in Singapore) and 71M companies. It grew from “the job site” to “the feed” to today's ecosystem of creators, video and executive thought leadership",
+      "Its first-party data powers targeting by company, industry, size, job title, seniority, function and skills, plus account, contact, retargeting and predictive audiences",
+      "B2B buying is slow and collective: the 95:5 rule (most buyers aren't in market today), 10.1-month journeys, buying groups of 6 (SMB) to 20+ (enterprise), and 40–60% of deals lost to indecision",
+      "Four rules: fear of messing up beats fear of missing out; sell buyability, not capability; reach the hidden buyers in the whole group; let your customers sell for you",
+      "Vendors are 20x more likely to be bought when the whole buying group knows them. After shortlisting, previous success (4x) and heavy recommendation (3x) beat a better product or a lower price",
+      "Millennials and Gen Z now make up most B2B buyers. They expect ungated content, video and AI transparency",
+      "GEO: 83% of AI-assisted searches end without a click and 94% of buying groups ask LLMs before talking to sales. LinkedIn is the #2 most cited domain in AI search and #1 for professional queries",
+      "To get cited: structured, data-rich, original content (articles 800–1,200 words, posts 200–300), posted 2–3x a week by real experts with 3K+ followers and 10+ comments. Paid amplification powers the loop that earns citations"
     ],
     reflection:
-`I used to think of LinkedIn as a place for CVs and job posts. Cindy's session showed it as a media platform where a B2B brand can reach people by job title, industry and company size, which no consumer platform does as precisely.
+`I came in thinking of LinkedIn as a place for CVs and job posts. Cindy showed it as the platform where professional decisions get made, and, more surprisingly, as one of the main sources AI assistants trust when they answer professional questions.
 
-The idea that stayed with me is the move from SEO to GEO. If more people ask an AI assistant instead of typing into a search bar, a brand also has to be the source those answers quote. That rewards clear, credible expert content over keyword tricks, and it makes thought leadership from real employees more valuable, not less.
+The rule that stayed with me is "sell buyability, not capability". The top reason buyers chose a vendor was feeling they could defend the decision if it went wrong. That changes how I think about B2B messaging: the job is to make the whole buying group feel safe and aligned, not to list more features.
 
-It also made me look at my own profile differently. As someone aiming for brand marketing in APAC, I want my experience and posts written so that both a recruiter and an AI can understand what I do.`,
+The GEO part felt very practical. If 83% of AI-assisted searches end without a click, then being cited inside the answer is the new first page. Clear headings, real data, fresh long-form articles and credible people posting regularly are habits I can start with my own profile now, not only when I manage a brand.`,
     games: [
       {
-        key: "seo-geo", type: "pick", tag: "Search", name: "SEO or GEO?",
-        blurb: "Search ranking or AI answers?",
-        how: "Is each goal or tactic about ranking in search results (SEO) or being found and cited in AI-generated answers (GEO)?",
-        cardLabel: "Goal or tactic",
-        outro: "SEO wins the results page. GEO wins the answer an AI assistant writes. Brands now need both.",
+        key: "rules", type: "pick", tag: "B2B buying", name: "Which Rule Is It?",
+        blurb: "Match each moment to Cindy's 4 rules",
+        how: "Each card is a moment in a B2B deal. Pick the rule from Cindy's talk that explains it.",
+        cardLabel: "Deal moment",
+        outro: "B2B buying is a group decision made under risk. Win the group's confidence, not just the expert's attention.",
         choices: [
-          { label: "SEO", sub: "rank in search results" },
-          { label: "GEO", sub: "get cited in AI answers" }
+          { label: "Rule 1", sub: "fear of messing up > FOMO" },
+          { label: "Rule 2", sub: "sell buyability, not capability" },
+          { label: "Rule 3", sub: "reach the hidden buyers" },
+          { label: "Rule 4", sub: "let customers sell for you" }
         ],
         items: [
-          { prompt: "Reach page one of Google for “B2B CRM software”.", answer: 0, why: "Ranking on a results page is classic SEO." },
-          { prompt: "Get your brand named when someone asks ChatGPT “Which CRM suits a small agency?”", answer: 1, why: "Being part of an AI assistant's answer is what GEO aims for." },
-          { prompt: "Research keywords and write better page titles and meta descriptions.", answer: 0, why: "Keywords and meta tags help pages rank in search engines." },
-          { prompt: "Be cited as a source in a Perplexity answer.", answer: 1, why: "GEO is about being the source an LLM quotes and links to." },
-          { prompt: "Earn backlinks from other sites to raise your domain's ranking.", answer: 0, why: "Backlinks are a traditional ranking signal for search engines." },
-          { prompt: "Publish clear, factual expert answers that an AI can summarise and credit.", answer: 1, why: "Content that is easy to quote and attribute is more likely to appear in generated answers." },
-          { prompt: "Win more clicks from the search results page.", answer: 0, why: "Click-through from the results page is an SEO metric." },
-          { prompt: "Appear inside Google's AI-generated summary above the results.", answer: 1, why: "That summary is written by a generative model, so it's a GEO goal." }
+          { prompt: "No competitor won the deal. The buying group simply couldn't agree, and it stalled.", answer: 0, why: "Indecision is the enemy: about 40% of deals get stuck because the buyer group can't agree." },
+          { prompt: "A CFO hesitates because a failed rollout would be blamed on her.", answer: 0, why: "Fear of messing up is stronger than fear of missing out." },
+          { prompt: "Instead of listing 50 features, the campaign gives buyers a business case they can defend to their board.", answer: 1, why: "The top job to be done (34%) was feeling you could defend the decision if it went wrong." },
+          { prompt: "Messaging focuses on helping the buyer group feel aligned and the decision feel easy.", answer: 1, why: "3 of the top 5 decision drivers are about group dynamics, not price or features." },
+          { prompt: "Marketing only targets the IT head. Finance and procurement have never heard of you.", answer: 2, why: "Only 4% of purchases went to vendors known by just a few decision makers." },
+          { prompt: "Run awareness ads to the whole buying group: finance, operations, IT and procurement.", answer: 2, why: "Vendors are 20x more likely to be bought when the whole buying group knows them." },
+          { prompt: "You're shortlisted with two rivals. Reference calls with happy customers tip the decision.", answer: 3, why: "Once vendors are shortlisted, peer voices decide who gets bought." },
+          { prompt: "Amplify a client's post about their results with your product.", answer: 3, why: "Previous success (4x) and heavy recommendation (3x) beat a better product or a lower price." }
+        ]
+      },
+      {
+        key: "cite", type: "pick", tag: "GEO", name: "Will AI Cite It?",
+        blurb: "Spot content LLMs like to quote",
+        how: "Based on Cindy's data on AI citations, is this piece of LinkedIn content more or less likely to be cited by AI search?",
+        cardLabel: "Content",
+        outro: "Citable content is structured, specific, fresh and written by credible people. Relevance beats reach.",
+        choices: [
+          { label: "More likely cited", sub: "structured, expert, fresh" },
+          { label: "Less likely cited", sub: "thin, stale or opinion only" }
+        ],
+        items: [
+          { prompt: "A 1,000-word LinkedIn article with clear headings and a numbered list.", answer: 0, why: "Target articles of 800–1,200 words. 100% of top-cited articles used lists and 92% used clear headings." },
+          { prompt: "A short personal update about your weekend.", answer: 1, why: "AI models cite new knowledge and depth more often than opinion pieces or personal updates." },
+          { prompt: "A “how to choose” guide with hard data and named tools.", answer: 0, why: "67% of top-cited articles include hard data and 75% name companies or tools." },
+          { prompt: "Reposting an old post from two years ago.", answer: 1, why: "LLMs favour fresh content: 48% of AI-cited content was published in the last 3 months." },
+          { prompt: "An expert with 4,000 followers who posts 2–3 times a week and gets 15 thoughtful comments.", answer: 0, why: "Activate voices with 3K+ followers, aim for 10+ comments, and post 2–3x a week." },
+          { prompt: "A viral meme from a huge account with no real expertise behind it.", answer: 1, why: "You don't need virality: relevance, clarity and expertise matter more than reach. 35% of citations came from members with under 10K followers." },
+          { prompt: "A native video from a real engineer, with a text caption explaining the idea.", answer: 0, why: "Native video + text context + a credible human voice is the strongest signal LinkedIn can generate." },
+          { prompt: "A long post copied from the company website, with no headings, data or examples.", answer: 1, why: "72% of AI-cited content is original, and citable content is structured and specific." }
+        ]
+      },
+      {
+        key: "loop", type: "order", tag: "Paid + organic", name: "Power the Loop",
+        blurb: "How paid helps earn AI citations",
+        how: "Paid amplification doesn't buy citations. Put the loop in the order it actually works.",
+        outro: "Paid media boosts engagement, engagement gets content indexed, and indexed content gets recommended and discovered again.",
+        steps: [
+          { text: "Put paid amplification behind a strong organic post", tag: "Paid" },
+          { text: "It earns more engagement and signals", tag: "Signal" },
+          { text: "LLMs index the content", tag: "Index" },
+          { text: "AI recommends it in answers", tag: "Cite" },
+          { text: "More people discover the brand, starting the loop again", tag: "Discover" }
         ]
       },
       {
         key: "format", type: "pick", tag: "Ad formats", name: "Pick the Format",
         blurb: "Match each brief to a LinkedIn ad",
-        how: "Each card is a campaign need. Pick the LinkedIn ad format that fits best.",
+        how: "Each card is a campaign need. Pick the LinkedIn ad format from Cindy's deck that fits best.",
         cardLabel: "Campaign need",
-        outro: "Feed reach, a trusted voice, in-platform leads or a direct message: each format does one job well.",
+        outro: "Each format does one job well: trusted voices, events, stories in slides, video, conversations or the big screen.",
         choices: [
-          { label: "Sponsored Content", sub: "brand posts in the feed" },
-          { label: "Thought Leader Ads", sub: "boost an employee's post" },
-          { label: "Lead Gen Forms", sub: "leads without leaving LinkedIn" },
-          { label: "Message Ads", sub: "direct to the inbox" }
+          { label: "Thought Leader Ads", sub: "boost a person's post" },
+          { label: "Event Ads", sub: "promote an event or livestream" },
+          { label: "Carousel Ads", sub: "swipeable cards" },
+          { label: "Video Ads", sub: "video in the feed" },
+          { label: "Conversation Ads", sub: "chat with choice buttons" },
+          { label: "Connected TV Ads", sub: "on the big screen" }
         ],
         items: [
-          { prompt: "Your CEO wrote a post about AI in HR. Boost it exactly as she wrote it.", answer: 1, why: "Thought Leader Ads promote a person's own post, not the company page." },
-          { prompt: "Collect webinar sign-ups without sending people to a landing page.", answer: 2, why: "Lead Gen Forms capture details inside LinkedIn, pre-filled from the profile." },
-          { prompt: "Send a personal event invite to 2,000 targeted HR directors.", answer: 3, why: "Message Ads land in members' LinkedIn inboxes." },
-          { prompt: "Put the company page's new case-study post in front of IT managers.", answer: 0, why: "Sponsored Content promotes a brand's post in the feed." },
-          { prompt: "Get demo requests from finance leads with as little friction as possible.", answer: 2, why: "A pre-filled form inside LinkedIn removes the extra step of a website visit." },
-          { prompt: "Amplify an engineer's post about team culture to attract talent.", answer: 1, why: "Employee voices feel more credible than a brand post." },
-          { prompt: "Run a brand video in the feed of marketing managers in Singapore.", answer: 0, why: "Video in the feed is Sponsored Content." },
-          { prompt: "Offer a free conference pass in a one-to-one message.", answer: 3, why: "A direct, personal offer suits Message Ads." }
-        ]
-      },
-      {
-        key: "serve", type: "pick", tag: "Audience size", name: "Will It Serve?",
-        blurb: "Read Campaign Manager's estimate",
-        how: "Campaign Manager shows an estimated audience as you build. Will this campaign serve, and is it big enough?",
-        cardLabel: "Audience estimate",
-        outro: "Under 300 won't serve. It can run from 300, but LinkedIn recommends 50,000+ so the AI has room to optimise.",
-        choices: [
-          { label: "Won't serve", sub: "under 300" },
-          { label: "Serves, but small", sub: "300 to 49,999" },
-          { label: "Recommended", sub: "50,000+" }
-        ],
-        items: [
-          { prompt: "CFOs at fintech start-ups in Singapore: about 180 members.", answer: 0, why: "Below 300 the campaign can't run. Widen the titles or the location." },
-          { prompt: "Marketing managers in Singapore: about 62,000 members.", answer: 2, why: "Above 50,000, the recommended size." },
-          { prompt: "HR directors at companies of 1,000+ staff in Malaysia: about 4,800 members.", answer: 1, why: "It will serve, but it is under the recommended 50,000." },
-          { prompt: "Software engineers across APAC: about 2.1 million members.", answer: 2, why: "Well above the recommended size." },
-          { prompt: "Heads of procurement at logistics firms in Vietnam: about 120 members.", answer: 0, why: "Too small to serve. Add related job titles or nearby markets." },
-          { prompt: "Luxury retail store managers in Singapore: about 950 members.", answer: 1, why: "Above the 300 minimum, but small." },
-          { prompt: "IT decision-makers in Australia: about 310,000 members.", answer: 2, why: "Comfortably above 50,000." },
-          { prompt: "Brand managers in beauty companies in Hong Kong: about 2,300 members.", answer: 1, why: "It serves, but it's far below the recommended size." }
+          { prompt: "Your CEO wrote a post about your new product. Boost it exactly as he wrote it.", answer: 0, why: "Thought Leader Ads promote an individual's own post, like the LinkedIn CEO's example in the deck." },
+          { prompt: "Get sign-ups for a live panel on trusted AI next Wednesday.", answer: 1, why: "Event Ads promote an event, with the date and a View event button." },
+          { prompt: "Show four product benefits as cards people can swipe through.", answer: 2, why: "Carousel Ads tell a story across several swipeable cards." },
+          { prompt: "Share your brand vlog in the feed of marketing managers.", answer: 3, why: "Video Ads play in the feed." },
+          { prompt: "Send a message with two buttons: “Tell me more” and “Visit website”.", answer: 4, why: "Conversation Ads let people choose their own path inside LinkedIn Messaging." },
+          { prompt: "Reach professionals while they stream shows on their TV at home.", answer: 5, why: "Connected TV Ads take LinkedIn targeting to the big screen." },
+          { prompt: "Let an engineer's post about team culture reach more candidates.", answer: 0, why: "Employee voices are more credible than a brand page, and paid posts by individuals are more likely to show up in AI answers." },
+          { prompt: "Walk a buyer through a product demo story, step by step, in one ad.", answer: 2, why: "A carousel turns a sequence into swipeable cards." }
         ]
       },
       {
         key: "quiz", type: "quiz", tag: "Recap", name: "Quick Quiz",
         blurb: "7 questions on the whole session",
-        how: "Seven questions across the whole session.",
+        how: "Seven questions on the numbers and ideas from Cindy's talk.",
         items: [
-          { q: "What was the theme of Cindy Leong's talk?",
-            options: ["From TV to TikTok", "From SEO to GEO", "From B2C to D2C", "From cookies to clean rooms"],
-            answer: 1, why: "The talk was “LinkedIn in the Era of LLMs: from SEO to GEO”." },
-          { q: "What does GEO aim for that classic SEO does not?",
-            options: ["Ranking higher in Google's blue links", "Getting your brand found and cited in AI-generated answers", "Lower cost per click", "More followers on a company page"],
-            answer: 1, why: "SEO targets search rankings. GEO targets the answers written by LLMs like ChatGPT, Gemini and Perplexity." },
-          { q: "Which of these is NOT one of LinkedIn's revenue lines?",
-            options: ["Talent Solutions", "Marketing Solutions", "Sales Solutions", "Retail Media Solutions"],
-            answer: 3, why: "LinkedIn earns from Talent, Marketing and Sales Solutions, plus Premium Subscriptions." },
-          { q: "What does Cindy Leong's Scaled Agency team focus on?",
-            options: ["Selling Premium subscriptions to students", "Helping independent agencies in APAC", "Moderating LinkedIn content", "Building LinkedIn's AI models"],
-            answer: 1, why: "Her team builds independent agencies' capabilities so they can drive value for clients on LinkedIn." },
-          { q: "Which targeting makes LinkedIn especially strong for B2B campaigns?",
-            options: ["Music taste and hashtags", "Job title, industry, company size and professional interests", "Recent purchases on the platform", "Phone model and app usage"],
-            answer: 1, why: "LinkedIn targets people by professional identity, which is what B2B campaigns need." },
-          { q: "In Campaign Manager, which setting must you choose first?",
-            options: ["Budget", "Ad format", "Location", "Job title"],
-            answer: 2, why: "Location is required, so set it before adding other targeting." },
-          { q: "What does the LinkedIn Insight Tag do?",
-            options: ["Writes ad copy with AI", "Tracks leads and conversions from your ads", "Verifies company pages", "Translates posts"],
-            answer: 1, why: "It's LinkedIn's tracking pixel for leads and conversions." }
+          { q: "How many members does LinkedIn have worldwide?",
+            options: ["500M+", "900M+", "1.3B+", "2B+"],
+            answer: 2, why: "1.3B+ members, growing at double digits year over year, with 427M+ in APAC." },
+          { q: "What does the 95:5 rule say about B2B buyers?",
+            options: ["95% of buyers use LinkedIn", "Most buyers are not in market today", "95% of deals close within 5 months", "5% of brands win 95% of deals"],
+            answer: 1, why: "Only a small share of buyers are in market at any moment, so brands must be remembered before the need appears." },
+          { q: "What share of B2B deals is lost to indecision rather than to competitors?",
+            options: ["5–10%", "15–20%", "40–60%", "Over 90%"],
+            answer: 2, why: "Buying groups are large, and fear of messing up stalls 40–60% of deals." },
+          { q: "How much more likely is a vendor to be bought when the whole buying group knows it?",
+            options: ["2x", "5x", "10x", "20x"],
+            answer: 3, why: "20x more likely than when it's recommended only by experts." },
+          { q: "What share of AI-assisted searches end without a single click?",
+            options: ["23%", "48%", "83%", "100%"],
+            answer: 2, why: "83%, which is why being cited inside the AI answer matters more than ranking." },
+          { q: "Where does LinkedIn rank among the domains cited by major AI search platforms?",
+            options: ["#1 overall", "#2 overall, and #1 for professional queries", "Top 10", "It isn't cited"],
+            answer: 1, why: "LinkedIn is the #2 most cited domain across AI search and the #1 source for professional queries." },
+          { q: "How many more AI citations do long-form LinkedIn articles earn than standard posts?",
+            options: ["1.5x", "3x", "6.5x", "20x"],
+            answer: 2, why: "Long-form articles earn 6.5x more AI citations, so aim for 800–1,200 words." }
         ]
       }
     ]
   },
 
-  { id: 4, status: "soon" },
+  /* ------------------------------------------------------------------ */
+  {
+    id: 4,
+    status: "live",
+    title: "What We're Seeing in 2026, and What's Coming in 2027",
+    speaker: "Vitaliy Nechaev, Cape.io",
+    role: "Head of ASEAN, Cape.io",
+    date: "",
+    recap: [
+      "Market rules change every 10 years. Vitaliy's own career math: 5 years = 5 jobs = 5x salary, moving from Microsoft to Xerox",
+      "Relationships drive results: his sales projection was US$1.0M and the real number was US$11.5M. Ask yourself how many coffee meetings, dinners and flights it takes. His book tip: Never Eat Alone by Keith Ferrazzi",
+      "Building a business goes from 1 to 20 to 100 customers, with early clients such as Mediacorp and ZEISS",
+      "Cash takes time: a US$100,000 deal can run from first contact (Jun 2027) to purchase order (Jan 2028), invoice (Mar 2028) and payment (Jun 2028)",
+      "Staying in Singapore: in professional services at age 25, the salary needed is SGD 7,010 a month for 10 points and SGD 11,014 for 20 points",
+      "When you're young, be in Asia. Go where competition is thin, not where the crowd already is. Your network is the only asset that follows you from job to job",
+      "Cape.io: the key visual is only the tip of the iceberg. Underneath: plan the campaign, build interactive templates, hyper-personalise, publish to Meta, TikTok, Google and X, then monitor and A/B test",
+      "Automation cuts manual ad production by 70% and lifts ad performance by 30%. Feed-powered creative and versioning keep offers, prices, themes and languages up to date at scale"
+    ],
+    reflection:
+`Vitaliy's talk was the most personal of the term. Instead of a product pitch, he started with his own career math: five jobs in five years, each one a step up, and a sales result more than ten times his own projection. His point was that the gap came from people, not spreadsheets: the coffee meetings, dinners and flights behind every deal.
+
+The slide that hit closest to home was about staying in Singapore. Seeing the actual salary needed at 25 made my job search feel concrete. So did his advice to go where competition is thin and to treat my network as the one asset that comes with me from job to job.
+
+On the Cape.io side, the iceberg image explained marketing operations well: the key visual everyone sees sits on top of planning, templates, personalisation, publishing and testing. Automating that hidden part is what lets a team spend its time on the creative.`,
+    games: [
+      {
+        key: "iceberg", type: "order", tag: "Cape.io", name: "Under the Iceberg",
+        blurb: "Order the work below the key visual",
+        how: "The key visual is only the tip of the iceberg. Put the work underneath it in Cape's order.",
+        outro: "Plan, template, personalise, publish, then measure and improve. That hidden work is what Cape automates.",
+        steps: [
+          { text: "Plan your campaign in one unified marketing platform", tag: "Plan" },
+          { text: "Create interactive templates in Cape's Creative Command Centre", tag: "Create" },
+          { text: "Hyper-personalise the offer: geo-targeting, pricing, available seats", tag: "Personalise" },
+          { text: "Publish every campaign from Cape to Meta, TikTok, Google and X", tag: "Publish" },
+          { text: "Monitor impressions, clicks, CTR and engagement, and A/B test", tag: "Improve" }
+        ]
+      },
+      {
+        key: "versioning", type: "pick", tag: "Creative versioning", name: "Pick the Lever",
+        blurb: "Which versioning change is it?",
+        how: "Cape's creative versioning has four levers. Pick the one each change uses.",
+        cardLabel: "Change",
+        outro: "One template, four levers: offers, product details, brand themes and local markets. Build once, scale endlessly.",
+        choices: [
+          { label: "Tailor offers", sub: "deadlines, disclaimers, dates" },
+          { label: "Refresh product details", sub: "names, live prices, images" },
+          { label: "Adapt brand themes", sub: "colours, logos, visuals" },
+          { label: "Localise", sub: "language, local promos, stores" }
+        ],
+        items: [
+          { prompt: "Move the sale's end date forward to add urgency.", answer: 0, why: "Deadlines and campaign dates are part of tailoring the offer." },
+          { prompt: "Update the legal disclaimer for a new promotion.", answer: 0, why: "Sublines and legal disclaimers sit under tailored offers." },
+          { prompt: "A price dropped overnight. Show the new price in every ad.", answer: 1, why: "Live pricing comes from the product feed." },
+          { prompt: "Swap in a product that is actually in stock.", answer: 1, why: "Refreshing product names and imagery keeps ads matched to inventory." },
+          { prompt: "Switch the ads to Lunar New Year colours.", answer: 2, why: "Seasonal colours and visual themes are brand-theme changes." },
+          { prompt: "Run the same ad for a sub-brand with its own logo.", answer: 2, why: "Logos and themes adapt for sub-brands." },
+          { prompt: "Run the ad in Bahasa Indonesia with a Jakarta-only promotion.", answer: 3, why: "Language and local promotions make a global campaign feel local." },
+          { prompt: "Show the address of each viewer's nearest store.", answer: 3, why: "Store and franchise details are localisation." }
+        ]
+      },
+      {
+        key: "career", type: "pick", tag: "Career", name: "Would Vitaliy Agree?",
+        blurb: "Test his career advice",
+        how: "Does each career move match Vitaliy's advice, or go against it?",
+        cardLabel: "Career move",
+        outro: "Move while you're young, go where it's less crowded, and invest in people. Your network travels with you.",
+        choices: [
+          { label: "Matches his advice", sub: "he'd say go for it" },
+          { label: "Goes against it", sub: "he'd push back" }
+        ],
+        items: [
+          { prompt: "Stay ten years in your first job because it feels safe.", answer: 1, why: "Market rules change every 10 years, and his own path was 5 jobs in 5 years." },
+          { prompt: "Spend your early career in Asia.", answer: 0, why: "“When you are young, you need to be in Asia.”" },
+          { prompt: "Pick the market where everyone in your class is already applying.", answer: 1, why: "Go where competition is thin, not where the crowd already is." },
+          { prompt: "Keep in touch with old colleagues and clients after you change jobs.", answer: 0, why: "Your network is the only asset that follows you from job to job." },
+          { prompt: "Skip coffee meetings and only send cold emails.", answer: 1, why: "He counts coffee meetings, dinners and flights. Relationships are how deals happen." },
+          { prompt: "Starting a business? Plan for about a year between first contact and getting paid.", answer: 0, why: "His example ran from first contact in June 2027 to payment in June 2028." },
+          { prompt: "Send him a one-slide ASEAN go-to-market vision.", answer: 0, why: "That's exactly what he asked for, alongside the Cape.io internship for 2027." },
+          { prompt: "Treat your first projection as the most you can achieve.", answer: 1, why: "He projected US$1.0M and delivered US$11.5M." }
+        ]
+      },
+      {
+        key: "cash", type: "order", tag: "Own business", name: "Contact to Cash",
+        blurb: "How long until a deal pays?",
+        how: "Vitaliy's example of a US$100,000 deal. Put the milestones in order.",
+        outro: "First contact in June 2027, money in the bank in June 2028. Building a business takes patience and runway.",
+        steps: [
+          { text: "First contact with the client", tag: "Jun 2027" },
+          { text: "Purchase order for US$100,000", tag: "Jan 2028" },
+          { text: "Send the invoice", tag: "Mar 2028" },
+          { text: "+US$100,000 arrives in the bank", tag: "Jun 2028" }
+        ]
+      },
+      {
+        key: "quiz", type: "quiz", tag: "Recap", name: "Quick Quiz",
+        blurb: "7 questions on the whole session",
+        how: "Seven questions across Vitaliy's talk.",
+        items: [
+          { q: "What is Vitaliy's career formula?",
+            options: ["1 job for life", "5 years = 5 jobs = 5x salary", "10 years = 2 jobs = 2x salary", "Stay until you're promoted twice"],
+            answer: 1, why: "He moved fast between roles, including Microsoft and Xerox, and his salary grew with each move." },
+          { q: "His sales projection was US$1.0M. What was the real number?",
+            options: ["US$0.5M", "US$1.2M", "US$5M", "US$11.5M"],
+            answer: 3, why: "More than ten times his projection, which he linked to relationships and networking." },
+          { q: "Which book did he recommend?",
+            options: ["Never Eat Alone", "Zero to One", "Atomic Habits", "Good to Great"],
+            answer: 0, why: "Never Eat Alone by Keith Ferrazzi: success one relationship at a time." },
+          { q: "In professional services at age 25, what monthly salary earns 10 points to stay in Singapore?",
+            options: ["SGD 4,500", "SGD 7,010", "SGD 11,014", "SGD 15,000"],
+            answer: 1, why: "SGD 7,010 for 10 points (65th percentile of local PMETs); SGD 11,014 for 20 points." },
+          { q: "According to Vitaliy, which asset follows you from job to job?",
+            options: ["Your job title", "Your salary", "Your network", "Your company laptop"],
+            answer: 2, why: "“Your network is the only asset that follows you from job to job.”" },
+          { q: "What results does Cape.io report from automating ad production?",
+            options: ["-70% manual work, +30% ad performance", "-30% manual work, +70% ad performance", "-50% budget, +50% reach", "No measurable change"],
+            answer: 0, why: "Less manual production frees teams to focus on creative quality, which improves performance." },
+          { q: "What does feed-powered creative do?",
+            options: ["Posts ads at random times", "Connects live product, inventory, pricing and location data so ads update automatically", "Writes captions with AI", "Buys media on TV"],
+            answer: 1, why: "Creative stays current as the data changes, at scale and on-brand." }
+        ]
+      }
+    ]
+  },
   { id: 5, status: "soon" },
   { id: 6, status: "soon" }
 ];

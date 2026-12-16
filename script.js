@@ -306,7 +306,7 @@
   function liveView(s) {
     return `<div class="session">
       <div>
-        <div class="mono-label">Session ${esc(s.id)} · ${esc(s.date)} · with ${esc(s.speaker)}</div>
+        <div class="mono-label">${[`Session ${s.id}`, s.date, `with ${s.speaker}`].filter(Boolean).map(esc).join(' · ')}</div>
         <h2 class="session-title">${esc(s.title)}</h2>
         ${s.role ? `<p class="speaker-role">${esc(s.role)}</p>` : ''}
       </div>
