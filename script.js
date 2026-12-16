@@ -22,6 +22,7 @@
   const sessions = window.ARCADE_SESSIONS || [];
   const state = { active: null, game: null, gs: null, progress: {} };
   let wrongTimer;
+  const lastShown = { session: undefined, game: undefined };
 
   const $counter = document.getElementById('counter');
   const $tabs = document.getElementById('tabs');
@@ -343,6 +344,10 @@
     $counter.innerHTML = counterView();
     $tabs.innerHTML = tabsView();
     $main.innerHTML = !s.id ? '' : s.status === 'live' ? liveView(s) : soonView(s);
+    // Light entrance motion only when a session or a game is newly opened, not on every click.
+    if (s.id !== lastShown.session) $main.firstElementChild?.classList.add('enter');
+    else if (state.game !== lastShown.game) $main.querySelector('.panel')?.classList.add('enter-panel');
+    lastShown.session = s.id; lastShown.game = state.game;
     if (key) {
       const el = [...document.querySelectorAll('[data-act]')].find(b => focusKey(b) === key);
       el?.focus({ preventScroll: true });
