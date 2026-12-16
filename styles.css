@@ -155,6 +155,7 @@ a { color: var(--lilac); }
   font-size: clamp(32px, 6vw, 58px); line-height: .98; letter-spacing: .005em; text-wrap: balance;
 }
 .speaker-role { margin: 12px 0 0; display: inline-flex; align-items: center; gap: 10px; font-size: 15px; color: var(--muted); }
+.session-note { margin: 10px 0 0; font-family: var(--mono); font-size: 11px; letter-spacing: .06em; color: var(--faint); }
 .speaker-role::before { content: ""; width: 22px; height: 1px; background: var(--magenta); }
 
 /* Entrance when a session or game is opened */

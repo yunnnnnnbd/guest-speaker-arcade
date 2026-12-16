@@ -402,7 +402,7 @@ The GEO part felt very practical. If 83% of AI-assisted searches end without a c
     title: "What We're Seeing in 2026, and What's Coming in 2027",
     speaker: "Vitaliy Nechaev, Cape.io",
     role: "Head of ASEAN, Cape.io",
-    date: "",
+    date: "27 Nov 2026",
     recap: [
       "Market rules change every 10 years. Vitaliy's own career math: 5 years = 5 jobs = 5x salary, moving from Microsoft to Xerox",
       "Relationships drive results: his sales projection was US$1.0M and the real number was US$11.5M. Ask yourself how many coffee meetings, dinners and flights it takes. His book tip: Never Eat Alone by Keith Ferrazzi",
@@ -519,6 +519,227 @@ On the Cape.io side, the iceberg image explained marketing operations well: the 
       }
     ]
   },
-  { id: 5, status: "soon" },
-  { id: 6, status: "soon" }
+  {
+    id: 5,
+    status: "live",
+    title: "Fragmented Search & Creative Effectiveness",
+    speaker: "Shiva Grover & Melissa Yik, M&C Saatchi Performance",
+    role: "Associate Director, Strategy (Global) · Country Director",
+    note: "The slides for this session weren't shared, so these notes are compiled from classmates' notes.",
+    date: "4 Dec 2026",
+    recap: [
+      "Search is fragmented: people move between TikTok, Google, Reddit and ChatGPT depending on what they need",
+      "Social video works for demonstrations, inspiration and reviews; classic search is for specific information and transactions. One piece of content can't do every job",
+      "Reddit is one of the top three content drivers for GEO. Real community conversations feed AI answers, so brands should take part honestly and never fake them",
+      "Human creators outperformed AI influencers by up to 15x: lived experience, cultural nuance and trust still make people engage",
+      "Creative is the new targeting: as automated buying such as Meta Advantage+ moves to broad targeting, the idea in the ad helps it find the right audience",
+      "So test genuinely different ideas (humour, demonstrations, everyday moments, episodic stories), not just a new colour or a line of copy"
+    ],
+    reflection:
+`I used to think of "search" as one box on Google. This session showed me that people now search everywhere: a TikTok video to see a product in action, Reddit for honest opinions, ChatGPT for a quick summary, and Google when they already know what they want to buy. Each place needs a different kind of content.
+
+The idea that changed my thinking most was "creative is the new targeting". I had always seen targeting as a settings page. If the platform's AI decides who sees the ad, then the idea itself has to signal who it's for, and testing has to compare real ideas, not button colours.
+
+It also connected with what we heard about GEO from LinkedIn. Brands need to be clear enough for machines to understand, and human enough, through real creators and real conversations, for people to care.`,
+    games: [
+      {
+        key: "where", type: "pick", tag: "Fragmented search", name: "Where Would They Search?",
+        blurb: "Match the need to the platform",
+        how: "People pick a platform based on what they need. For each need, pick where it's most likely to happen.",
+        cardLabel: "Need",
+        outro: "One piece of content can't do every job. Map the need, then make content for the place where it happens.",
+        choices: [
+          { label: "Social video", sub: "TikTok: demos, inspiration, reviews" },
+          { label: "Search engine", sub: "Google: specific info, buying" },
+          { label: "Community", sub: "Reddit: real discussions" },
+          { label: "AI assistant", sub: "ChatGPT: a summarised answer" }
+        ],
+        items: [
+          { prompt: "See how a hair styler actually works on real hair.", answer: 0, why: "Social video is strong for demonstrations." },
+          { prompt: "Find a restaurant's opening hours and book a table.", answer: 1, why: "Specific information and transactions still go to classic search." },
+          { prompt: "Read what long-time owners honestly think of a stroller after a year.", answer: 2, why: "Community threads hold real, detailed experiences." },
+          { prompt: "Get one summarised comparison of three laptops for a student budget.", answer: 3, why: "AI assistants pull sources together into one answer." },
+          { prompt: "Find outfit ideas for a friend's wedding.", answer: 0, why: "Social video is where people go for inspiration." },
+          { prompt: "Buy a specific phone model at the best price today.", answer: 1, why: "A clear transaction is a classic search job." },
+          { prompt: "Ask people who took a course whether it was worth the money.", answer: 2, why: "Honest peer opinions live in community discussions." },
+          { prompt: "Plan a three-day Bali itinerary in a single answer.", answer: 3, why: "Asking an AI assistant for a ready-made plan is now common." }
+        ]
+      },
+      {
+        key: "test", type: "pick", tag: "Creative testing", name: "Real Test or Just a Tweak?",
+        blurb: "Is it a genuinely different idea?",
+        how: "When creative does the targeting, you should test different ideas. Is each test a genuinely different idea, or just a small tweak?",
+        cardLabel: "A/B test",
+        outro: "Different ideas reach different people. Tiny tweaks just tell the algorithm the same thing twice.",
+        choices: [
+          { label: "Different idea", sub: "new angle, new audience" },
+          { label: "Just a tweak", sub: "same idea, small change" }
+        ],
+        items: [
+          { prompt: "A humour sketch vs. a straight product demonstration.", answer: 0, why: "Humour and demos are different ideas that can attract different people." },
+          { prompt: "The same ad with a blue button vs. a green button.", answer: 1, why: "A colour change doesn't give the algorithm a new audience signal." },
+          { prompt: "A one-off ad vs. an episodic story told over five videos.", answer: 0, why: "Episodic storytelling is a different creative idea." },
+          { prompt: "Swapping one word in the headline.", answer: 1, why: "Changing a line of copy is a tweak, not a new idea." },
+          { prompt: "A polished studio shot vs. an everyday moment filmed at home.", answer: 0, why: "Everyday moments feel different and can reach a different audience." },
+          { prompt: "The same video with a different thumbnail crop.", answer: 1, why: "Same idea, small visual change." },
+          { prompt: "A creator's honest testimonial vs. a brand voice-over explainer.", answer: 0, why: "Who speaks and how changes the whole idea." },
+          { prompt: "Moving the logo from the top-left to the top-right corner.", answer: 1, why: "A layout nudge isn't a new idea." }
+        ]
+      },
+      {
+        key: "geo-ok", type: "pick", tag: "GEO & creators", name: "Smart Move or Bad Idea?",
+        blurb: "Judge each GEO and creator tactic",
+        how: "Based on the session, is each tactic a smart move, or one to avoid?",
+        cardLabel: "Tactic",
+        outro: "Feed AI answers with clear facts and real conversations, and keep human creators at the centre.",
+        choices: [
+          { label: "Smart move", sub: "credible and human" },
+          { label: "Bad idea", sub: "fake or short-sighted" }
+        ],
+        items: [
+          { prompt: "Have the brand's experts answer real questions openly in a Reddit thread.", answer: 0, why: "Genuine community discussion feeds GEO." },
+          { prompt: "Post fake reviews from made-up Reddit accounts.", answer: 1, why: "Community conversations matter for GEO, but brands should never fake or manipulate them." },
+          { prompt: "Publish clear, structured product information that AI can read.", answer: 0, why: "Brands need to be clear enough for machines to understand." },
+          { prompt: "Replace all human creators with AI influencers to save money.", answer: 1, why: "Human creators outperformed AI influencers by up to 15x." },
+          { prompt: "Use AI to make many variations, and let people choose the story.", answer: 0, why: "AI helps with variations and experiments; humans bring insight and nuance." },
+          { prompt: "Make one video and use it for every platform and every need.", answer: 1, why: "One piece of content can't do every job across fragmented search." },
+          { prompt: "Invite real customers to share honest experiences.", answer: 0, why: "Credible conversations build trust with people and with AI." },
+          { prompt: "Pay people to upvote brand posts so they look popular.", answer: 1, why: "That manipulates the conversation instead of earning it." }
+        ]
+      },
+      {
+        key: "quiz", type: "quiz", tag: "Recap", name: "Quick Quiz",
+        blurb: "6 questions on the whole session",
+        how: "Six questions across the session.",
+        items: [
+          { q: "What does “fragmented search” mean?",
+            options: ["Google results are split into pages", "People search across TikTok, Google, Reddit and ChatGPT depending on the need", "Search ads are cheaper in small markets", "Websites break content into short sections"],
+            answer: 1, why: "Search now happens on many platforms, each for a different kind of need." },
+          { q: "What is social video especially good for?",
+            options: ["Checking opening hours", "Demonstrations, inspiration and reviews", "Paying bills", "Legal research"],
+            answer: 1, why: "Classic search is more often used for specific information and transactions." },
+          { q: "Which platform was described as one of the top three content drivers for GEO?",
+            options: ["Pinterest", "Reddit", "Snapchat", "Twitch"],
+            answer: 1, why: "Real community conversations on Reddit feed AI answers." },
+          { q: "By how much did human creators outperform AI influencers?",
+            options: ["Up to 2x", "Up to 5x", "Up to 15x", "They performed the same"],
+            answer: 2, why: "Lived experience, cultural nuance and trust still drive engagement." },
+          { q: "What does “creative is the new targeting” mean?",
+            options: ["Designers now set the budget", "With broad automated buying, the ad's idea helps it find the right audience", "Targeting no longer matters at all", "Ads should target creative professionals"],
+            answer: 1, why: "Tools like Meta Advantage+ use the creative itself as a signal for who to reach." },
+          { q: "Which is the better creative test?",
+            options: ["Blue vs. green button", "Two headlines one word apart", "A humour sketch vs. a product demo", "Logo top-left vs. top-right"],
+            answer: 2, why: "Test genuinely different ideas, not small tweaks." }
+        ]
+      }
+    ]
+  },
+
+  /* ------------------------------------------------------------------ */
+  {
+    id: 6,
+    status: "live",
+    title: "TikTok: Creativity, Community & Commerce",
+    speaker: "Yinren Peh, TikTok",
+    role: "Global Business Solutions, TikTok",
+    note: "The slides for this session weren't shared, so these notes are compiled from classmates' notes.",
+    date: "4 Dec 2026",
+    recap: [
+      "Not just a Gen Z dance app: TikTok communities cover beauty, gaming, tech, finance, fitness and more. Target passions and behaviours, not one generation",
+      "One journey from discovery to purchase: entertaining content creates awareness, creators and demos build trust, and shopping features turn interest into action",
+      "The value exchange: give entertainment, useful information or emotional relevance in return for attention. Make content people choose to watch, not ads they endure",
+      "Start with about 70% creator-led and 30% brand-led content, then adapt the mix to the objective. Creators bring relatable demos and social proof; the brand keeps positioning and product facts clear",
+      "Attention is more than views: MAU, DAU, time spent and the DAU/MAU ratio each show a different side. Share of eyeball = MAU × time spent",
+      "AI makes production easier, but volume doesn't guarantee engagement. Human insight still picks the story, format and cultural reference"
+    ],
+    reflection:
+`I arrived thinking of TikTok as an entertainment app for teenagers. Yinren showed it as a full journey: people discover a product in a funny video, trust it after a creator demonstrates it, and buy it without leaving the app. For someone interested in e-commerce, that loop from content to checkout was the most useful part of the term.
+
+The 70:30 split stuck with me because it is so concrete. Let creators carry most of the content, because people trust them, and keep the brand's part for what only the brand can say: positioning and accurate product facts.
+
+My main takeaway is that attention has to be earned. Making more content with AI is easy now, but if nobody would choose to watch it, the volume doesn't matter.`,
+    games: [
+      {
+        key: "journey", type: "pick", tag: "Discovery to purchase", name: "Which Stage Is It?",
+        blurb: "Awareness, trust or action?",
+        how: "TikTok covers the whole journey. Is each piece of content mainly creating awareness, building trust, or turning interest into action?",
+        cardLabel: "Content",
+        outro: "Entertain to get noticed, demonstrate to earn trust, then make buying easy. Creativity and performance work together.",
+        choices: [
+          { label: "Awareness", sub: "entertaining content" },
+          { label: "Trust", sub: "creators & demos" },
+          { label: "Action", sub: "shopping features" }
+        ],
+        items: [
+          { prompt: "A funny trend video where the product appears in the joke.", answer: 0, why: "Entertaining content creates awareness." },
+          { prompt: "A creator tests the product honestly on camera.", answer: 1, why: "Creators and demonstrations build trust." },
+          { prompt: "Tap the product link and check out without leaving TikTok.", answer: 2, why: "Shopping features turn interest into action." },
+          { prompt: "A step-by-step tutorial showing how to use it.", answer: 1, why: "Demonstrations show it works, which builds trust." },
+          { prompt: "A viral challenge that gets people talking about the brand.", answer: 0, why: "Challenges spread the brand to new people." },
+          { prompt: "A live stream with a limited-time offer and a buy button.", answer: 2, why: "That moves interest straight to purchase." },
+          { prompt: "A creator compares it with what they used before.", answer: 1, why: "Relatable comparisons add social proof." },
+          { prompt: "An entertaining behind-the-scenes skit from the brand team.", answer: 0, why: "Content people enjoy watching gets the brand noticed." }
+        ]
+      },
+      {
+        key: "mix", type: "pick", tag: "70:30 mix", name: "Creator or Brand?",
+        blurb: "Who should make this content?",
+        how: "Yinren suggested about 70% creator-led and 30% brand-led content. Who should make each piece?",
+        cardLabel: "Content piece",
+        outro: "Creators bring relatable demos and social proof. The brand keeps positioning and product facts clear.",
+        choices: [
+          { label: "Creator-led", sub: "≈70%: demos, social proof" },
+          { label: "Brand-led", sub: "≈30%: positioning, facts" }
+        ],
+        items: [
+          { prompt: "Using the serum in a real morning routine.", answer: 0, why: "Relatable demonstrations are what creators do best." },
+          { prompt: "The exact ingredients, price and promo terms.", answer: 1, why: "Product facts should come clearly from the brand." },
+          { prompt: "An honest first-impressions review.", answer: 0, why: "Reviews from creators work as social proof." },
+          { prompt: "The launch video that explains what the brand stands for.", answer: 1, why: "Positioning is the brand's job." },
+          { prompt: "A duet reacting to other users' results.", answer: 0, why: "Joining community conversations feels natural for creators." },
+          { prompt: "The official guide to which shade suits which skin tone.", answer: 1, why: "Accurate product guidance belongs with the brand." },
+          { prompt: "A “day in my life” video where the product fits in naturally.", answer: 0, why: "Creators make the product feel at home in a community." },
+          { prompt: "The safety and usage information for a new product.", answer: 1, why: "Facts that must be exact should be brand-led." }
+        ]
+      },
+      {
+        key: "metrics", type: "match", tag: "Attention", name: "Read the Attention",
+        blurb: "Match each metric to its meaning",
+        how: "Attention is more than a view count. Match each metric to what it measures.",
+        outro: "Reach, frequency and depth each tell a different part of the attention story.",
+        pairs: [
+          { term: "MAU", def: "People who use the app at least once in a month" },
+          { term: "DAU", def: "People who use the app on a given day" },
+          { term: "Time spent", def: "How long people stay on the app" },
+          { term: "DAU/MAU ratio", def: "How often monthly users come back every day" },
+          { term: "Share of eyeball", def: "MAU multiplied by time spent" }
+        ]
+      },
+      {
+        key: "quiz", type: "quiz", tag: "Recap", name: "Quick Quiz",
+        blurb: "6 questions on the whole session",
+        how: "Six questions across the session.",
+        items: [
+          { q: "How should brands think about TikTok's audience?",
+            options: ["As Gen Z only", "By passions and behaviours across many communities", "By device type", "As people who only dance"],
+            answer: 1, why: "Communities span beauty, gaming, tech, finance, fitness and more, across age groups." },
+          { q: "What is the “value exchange” on TikTok?",
+            options: ["Pay creators per view", "Give entertainment, useful information or emotional relevance in return for attention", "Trade followers between brands", "Offer discounts for every view"],
+            answer: 1, why: "Make content people choose to watch, not ads they have to sit through." },
+          { q: "What creator-to-brand content mix did Yinren suggest as a starting point?",
+            options: ["50:50", "70:30", "30:70", "90:10"],
+            answer: 1, why: "About 70% creator-led and 30% brand-led, adjusted to the objective." },
+          { q: "How is “share of eyeball” calculated?",
+            options: ["DAU ÷ MAU", "Views × likes", "MAU × time spent", "Followers ÷ posts"],
+            answer: 2, why: "It looks at depth as well as reach." },
+          { q: "What does the DAU/MAU ratio tell you?",
+            options: ["How many ads were shown", "How often monthly users come back daily", "How long videos are", "How many creators a brand uses"],
+            answer: 1, why: "It's a frequency signal: a higher ratio means people return more often." },
+          { q: "What did Yinren say about AI and content?",
+            options: ["AI should replace creators", "More AI content guarantees engagement", "AI makes production easier, but human insight still chooses the story and cultural fit", "AI content is banned on TikTok"],
+            answer: 2, why: "Volume doesn't guarantee engagement. Quality and cultural judgement still matter." }
+        ]
+      }
+    ]
+  }
 ];
