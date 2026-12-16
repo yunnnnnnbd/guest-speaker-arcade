@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0b0a10">
+<meta name="theme-color" content="#f6f4fc">
 <title>Guest Speaker Arcade</title>
 <meta name="description" content="Notes, reflections and practice games for each guest speaker session of the ESSEC Digital Platforms course.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,21 +11,27 @@
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="intro">
+<script>if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.body.classList.remove("intro"); else setTimeout(function () { document.body.classList.remove("intro"); }, 2400);</script>
 <canvas id="fx" aria-hidden="true"></canvas>
 <div class="app">
-  <header class="wrap header">
-    <div class="brand">
-      <div class="logo" aria-hidden="true"></div>
-      <div>
-        <div class="eyebrow">ESSEC · Digital Platforms</div>
-        <h1 class="title">Guest Speaker Arcade</h1>
-      </div>
+  <header class="wrap hero">
+    <div class="hero-top">
+      <div class="hero-mark"><div class="logo" aria-hidden="true"></div><span class="eyebrow">ESSEC Business School · Singapore</span></div>
+      <span class="eyebrow">Digital Platforms · Guest Speaker Series 2026</span>
     </div>
-    <div class="counter" id="counter" aria-live="polite"></div>
+    <h1 class="hero-title"><span class="line"><span>Guest Speaker</span></span><span class="line accent"><span>Arcade</span></span></h1>
+    <div class="hero-foot">
+      <div>
+        <p class="hero-sub">Key takeaways, my reflections and practice games from every guest session this term.</p>
+        <a class="scroll-cue" href="#sessions">Choose a session</a>
+      </div>
+      <div class="counter" id="counter" aria-live="polite"></div>
+    </div>
   </header>
 
-  <nav class="wrap nav" aria-label="Sessions">
+  <nav class="wrap nav" id="sessions" aria-label="Sessions">
+    <div class="nav-head"><h2 class="nav-title">Sessions</h2><span class="mono-label">Pick one to open its notes and games</span></div>
     <div class="tabs" id="tabs"></div>
   </nav>
 
